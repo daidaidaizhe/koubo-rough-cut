@@ -1,0 +1,36 @@
+口播粗剪 —— 中文口播视频自动粗剪（Windows）
+
+一、准备
+1. 从 GitHub Releases 下载 KouboRoughCut-Windows-x64.zip 并解压。
+2. 安装 FFmpeg。可在终端执行：
+   winget install --id Gyan.FFmpeg -e --source winget
+   也可以把 ffmpeg.exe 和 ffprobe.exe 放到 口播粗剪.exe 同目录。
+3. 双击 口播粗剪.exe。
+
+首次分析会自动下载 faster-whisper-large-v3 模型，约 3.1 GB。下载完成后可以离线使用。
+
+二、基本操作
+1. 点击“选择视频...”，选择 mp4/mov/mkv 口播视频。
+2. 点击“开始分析”，等待语音识别和规则检测完成。
+3. 列表中：
+   绿色 = 自动剪（高置信度）
+   黄色 = 建议剪（默认不剪）
+   灰色 = 不剪
+   双击一行可以切换是否剪掉。
+4. 选中一行后可点击“试听选中剪辑点”。
+5. 点击“渲染 MP4”输出成片。
+
+三、命令模式
+口播粗剪.exe 视频.mp4 -o 成片.mp4
+口播粗剪.exe 视频.mp4 --mode report
+口播粗剪.exe 视频.mp4 --mode all
+口播粗剪.exe 视频.mp4 --review
+
+四、运行目录
+roughcut_work 为程序自动生成的缓存目录，包含逐句字幕、剪辑清单和日志，可以删除。
+
+五、注意
+- 这是粗剪工具，只删除时间轴上的片段，不制作字幕、转场、调色或配乐。
+- 自动结果建议人工复核，尤其是黄色建议项。
+- 程序未签名，Windows SmartScreen 可能提示未知发布者。请先核对 Release 中的 SHA-256。
+- 模型和 FFmpeg 不包含在 GitHub 仓库或 Release 中。

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime data
+models/
+roughcut_work/
+roughcut_log.txt
+work/
+outputs/
+
+# Build artifacts
+build/
+dist/
+*.exe
+*.dll
+*.zip
+
+# Audio/video and generated transcripts
+*.wav
+*.mp4
+*.mov
+*.mkv
+*.m4v
+*.avi
+*.mts
+*.srt
+*.edl
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
